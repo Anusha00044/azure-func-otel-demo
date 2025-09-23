@@ -1,0 +1,26 @@
+otelcol.receiver.otlp "default" {
+  protocols = {
+    grpc = { endpoint = "0.0.0.0:4317" }
+    http = { endpoint = "0.0.0.0:4318" }
+  }
+}
+
+otelcol.exporter.otlp "tempo" {
+  client { endpoint = "http://tempo:4317" }
+}
+
+otelcol.exporter.loki "loki" {
+  endpoint = "http://loki:3100/loki/api/v1/push"
+}
+
+otelcol.exporter.prometheus "mimir" {
+  endpoint = "0.0.0.0:9464"
+}
+
+otelcol.service "default" {
+  pipelines = {
+    traces  = { receivers = ["default"], exporters = ["tempo"] }
+    metrics = { receivers = ["default"], exporters = ["mimir"] }
+    logs    = { receivers = ["default"], exporters = ["loki"] }
+  }
+}
