@@ -16,7 +16,7 @@ public class HelloFunction {
         @HttpTrigger(name = "req", methods = {HttpMethod.GET}, authLevel = AuthorizationLevel.ANONYMOUS)
         HttpRequestMessage<String> request,
         final ExecutionContext context) {
-
+//test
         Span span = GlobalOpenTelemetry.getTracer("azure-func-demo")
                 .spanBuilder("HelloFunction.run")
                 .startSpan();
